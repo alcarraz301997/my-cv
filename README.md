@@ -52,3 +52,10 @@ src/
 | `npm run dev` | Start Vite development server |
 | `npm run build` | Type-check (`tsc -b`) and build production bundle |
 | `npm test` | Run Vitest unit and component suite (`15` tests) |
+
+## Deploy on Dokploy (Docker Compose)
+
+1. In Dokploy, go to your project and create a **Compose** service connected to `alcarraz301997/my-cv` on branch `main`.
+2. Set **Compose Path** to `./docker-compose.yml`.
+3. Deploy the service (the multi-stage `Dockerfile` builds the Vite bundle and serves it via Nginx on port `80` attached to `dokploy-network`).
+4. In the **Domains** tab, attach your domain and set target port **`80`**.
